@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun and soil</title>
+<meta name="claude:search" content="An interactive one-page website about renewable energy, focused on solar power and biogas in India, made as a job assignment for an infrastructure company. Visitors take a quiz, play a myth or fact game, step through how solar and biogas work, switch between customer playbooks and try a rooftop subsidy calculator. Bright sunny illustrated style, like an explainer microsite or interactive pitch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sun:#FFC93C;--sun2:light-dark(#FFE7A3,#4a3a10);--coral:#FF5D3A;--mint:light-dark(#14907B,#3CCFB4);--mintbg:light-dark(#D4F3EC,#12332d);--coralbg:light-dark(#FFE1D8,#3b1d15);--lilac:light-dark(#6C4DF0,#a796ff);--lilbg:light-dark(#E8E2FF,#231c45);
+--bg:light-dark(#FFFBF0,#17140F);--card:light-dark(#FFFFFF,#231F18);--ink:light-dark(#22201C,#FFF6E2);--mute:light-dark(#5d584e,#c9bfa8);--line:light-dark(#efe3c4,#3a3326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0 0 .4em;font-weight:600}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:22px}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.kick{display:inline-block;font:700 14px Nunito;padding:6px 14px;border-radius:99px;background:var(--ink);color:var(--bg);margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:800;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn{background:var(--coral);color:#fff;box-shadow:0 4px 0 #b8381d}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b8381d}
+.ghost{background:var(--card);border:2px solid var(--ink)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border-radius:22px;padding:22px;border:2px solid var(--line)}
+.src{font-size:13px;color:var(--mute);margin-top:18px}
+.big{font:700 clamp(32px,4vw,44px)/1 Fredoka,sans-serif;display:block;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:var(--sun);color:#22201C;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:10px max(5vw,16px);border-bottom:3px solid #22201C}
+nav b{flex:none;font:700 21px Fredoka,sans-serif;white-space:nowrap}
+nav .scroll{flex:1 1 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}
+nav .scroll::-webkit-scrollbar{display:none}
+nav .scroll a{flex:none;color:#22201C;text-decoration:none;font-weight:800;font-size:14px;padding:8px 13px;border-radius:99px;white-space:nowrap;border:2px solid transparent;transition:background .2s}
+nav .scroll a:hover{border-color:#22201C}
+nav .scroll a.on{background:#22201C;color:var(--sun)}
+@media(max-width:760px){nav{padding-block:8px 6px}nav .scroll{flex-basis:100%;margin-inline:-4px}nav b{font-size:19px}html{scroll-padding-top:110px}}
+</style>
+<nav aria-label="Sections"><b>☀ Sun &amp; Soil</b>
+<div class="scroll">
+<a href="#quiz">Quiz</a><a href="#basics">Basics</a><a href="#heroes">Solar vs biogas</a><a href="#how">How it works</a><a href="#market">Market</a><a href="#myths">Myths</a><a href="#pros">Pros &amp; cons</a><a href="#money">Business models</a><a href="#customers">Marketing</a><a href="#awi">AWI</a><a href="#ideas">Ideas</a>
+</div></nav>
+
+<style>
+.hero{background:var(--sun);color:#22201C;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:end}
+.hero h1{font-size:clamp(42px,6vw,76px);font-weight:700}
+.hero p{font-size:19px}
+.hero .ghost{background:#fff;border-color:#22201C;color:#22201C}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 clamp(30px,5vw,70px)}
+.hero svg{width:100%;height:auto;display:block}
+.ray{transform-origin:330px 120px;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.bub{animation:up 4s ease-in infinite}.bub:nth-of-type(2){animation-delay:1.3s}.bub:nth-of-type(3){animation-delay:2.6s}@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-60px);opacity:0}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+<div class="wrap">
+<div>
+<span class="kick" style="background:#22201C;color:var(--sun)">Renewable energy: solar + biogas</span>
+<h1>Power from the sun, fuel from waste</h1>
+<p>A sunny (and slightly smelly) tour of India's clean energy boom, and how ArkWelle Infra can win in it.</p>
+<div class="acts"><button class="btn" id="go">Take the 10-second quiz</button><button class="ghost" id="go2">Skip to the ideas</button></div>
+</div>
+<svg viewBox="0 0 520 360" role="img" aria-label="Illustration: the sun shines on houses with rooftop solar panels, next to a biogas digester dome turning farm waste into gas">
+<defs><linearGradient id="dome" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3CCFB4"/><stop offset="1" stop-color="#14907B"/></linearGradient></defs>
+<g class="ray" fill="#FF9F1C">
+<path d="M330 20l10 40h-20zM330 220l-10-40h20zM230 120l40-10v20zM430 120l-40 10v-20zM259 49l34 23-14 14zM401 191l-34-23 14-14zM401 49l-23 34-14-14zM259 191l23-34 14 14z"/></g>
+<circle cx="330" cy="120" r="56" fill="#FFF3C4"/><circle cx="330" cy="120" r="46" fill="#FFE27A"/>
+<text x="330" y="126" text-anchor="middle" font-family="Fredoka" font-size="16" fill="#22201C">the sun</text>
+<path d="M0 300 Q130 260 260 290 T520 280 V360 H0Z" fill="#8BD17C"/>
+<path d="M0 320 Q150 300 300 320 T520 315 V360 H0Z" fill="#5FB35A"/>
+<!-- house 1 -->
+<rect x="40" y="215" width="120" height="95" fill="#fff" stroke="#22201C" stroke-width="3"/>
+<path d="M28 220 L100 160 L172 220Z" fill="#FF5D3A" stroke="#22201C" stroke-width="3"/>
+<g transform="translate(108 168) rotate(40)"><rect width="56" height="30" fill="#2b4a9b" stroke="#22201C" stroke-width="2.5"/><path d="M14 0v30M28 0v30M42 0v30M0 15h56" stroke="#9fb8ff" stroke-width="1.5"/></g>
+<rect x="85" y="260" width="28" height="50" fill="#22201C"/><rect x="55" y="235" width="22" height="20" fill="#FFE27A" stroke="#22201C" stroke-width="2"/><rect x="125" y="235" width="22" height="20" fill="#FFE27A" stroke="#22201C" stroke-width="2"/>
+<!-- house 2 -->
+<rect x="185" y="240" width="90" height="70" fill="#fff" stroke="#22201C" stroke-width="3"/>
+<path d="M175 244 L230 200 L285 244Z" fill="#6C4DF0" stroke="#22201C" stroke-width="3"/>
+<g transform="translate(236 206) rotate(39)"><rect width="40" height="22" fill="#2b4a9b" stroke="#22201C" stroke-width="2.5"/><path d="M13 0v22M26 0v22M0 11h40" stroke="#9fb8ff" stroke-width="1.5"/></g>
+<rect x="218" y="275" width="22" height="35" fill="#22201C"/>
+<!-- digester -->
+<ellipse cx="420" cy="312" rx="70" ry="10" fill="#22201C" opacity=".2"/>
+<path d="M355 310 A65 65 0 0 1 485 310Z" fill="url(#dome)" stroke="#22201C" stroke-width="3"/>
+<path d="M375 300 A45 45 0 0 1 405 262" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>
+<rect x="414" y="232" width="12" height="16" fill="#22201C"/><path d="M420 232 V205 H470" stroke="#22201C" stroke-width="6" fill="none"/>
+<circle class="bub" cx="476" cy="198" r="7" fill="#fff" stroke="#22201C" stroke-width="2"/><circle class="bub" cx="488" cy="190" r="5" fill="#fff" stroke="#22201C" stroke-width="2"/><circle class="bub" cx="470" cy="186" r="4" fill="#fff" stroke="#22201C" stroke-width="2"/>
+<text x="420" y="292" text-anchor="middle" font-family="Fredoka" font-size="15" fill="#fff">biogas</text>
+<!-- waste pile -->
+<path d="M300 312 q20 -34 44 0z" fill="#8a5a2b" stroke="#22201C" stroke-width="2.5"/><path d="M316 296 q6 -12 14 -2" stroke="#5FB35A" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="322" y="335" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#22201C">waste in</text>
+<text x="100" y="335" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#22201C">rooftop solar</text>
+</svg>
+</div>
+</header>
+
+<style>
+#quiz{background:#22201C;color:#FFF6E2}
+#quiz .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:14px;margin:22px 0}
+#quiz .opts button{font:700 34px Fredoka,sans-serif;min-height:96px;border-radius:20px;color:#22201C;transition:transform .15s}
+#quiz .opts button:hover{transform:rotate(-2deg) scale(1.04)}
+#quiz .opts button[aria-pressed=true]{outline:4px solid #fff}
+.res{display:none;background:#2e2a23;border-radius:22px;padding:22px}.res.on{display:block}
+.bars{display:grid;gap:10px;margin-top:16px}
+.bar{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:center;font-weight:700;font-size:15px}
+.bar i{display:block;min-width:92px;height:30px;border-radius:8px;background:var(--sun);color:#22201C;font-style:normal;font-size:14px;padding:5px 10px;white-space:nowrap;width:0;transition:width 1s}
+</style>
+<section class="band" id="quiz"><div class="wrap">
+<span class="kick" style="background:var(--coral);color:#fff">Quiz time</span>
+<h2>Since 2014, India's solar capacity has grown by roughly how many times?</h2>
+<div class="opts" id="opts"></div>
+<div class="res" id="res" aria-live="polite">
+<h3 id="verdict"></h3>
+<p>India went from <b>2.82 GW</b> in March 2014 to <b>174.55 GW</b> by October 2026. That's about <b>62x</b>. In FY2025-26 alone it added a record <b>44.61 GW</b>, roughly 1 GW every 8 days.</p>
+<div class="bars" id="sbars"></div>
+<p class="src" style="color:#c9bfa8">Source: MNRE via PIB and EI News. Mar 2025 figure = Mar 2026 total minus FY26 additions.</p>
+</div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chips span{padding:10px 16px;border-radius:99px;font-weight:800;background:var(--card);border:2px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.stat{border-radius:22px;padding:20px 22px;margin-bottom:14px}
+</style>
+<section class="band" id="basics"><div class="wrap two">
+<div>
+<span class="kick">Point 1 · The basics</span>
+<h2>Renewable energy is nature's refill pack</h2>
+<p>It's energy from sources nature tops up faster than we use them. Unlike coal or gas, the fuel is free, local and never runs out.</p>
+<div class="chips"><span>☀ Solar</span><span>🌬 Wind</span><span>💧 Hydro</span><span>🌿 Bioenergy</span><span>🔥 Geothermal</span></div>
+<p>This site zooms in on two: <b>solar</b>, India's biggest renewable source, and <b>biogas</b>, its most underused one.</p>
+</div>
+<div>
+<div class="stat" style="background:var(--mintbg)"><span class="big" style="color:var(--mint)">3rd</span>in the world for installed renewable capacity (IRENA, 2026)</div>
+<div class="stat" style="background:var(--sun2)"><span class="big">299 GW</span>of renewable capacity installed in India by September 2026</div>
+<div class="stat" style="background:var(--coralbg)"><span class="big" style="color:var(--coral)">50%+</span>of India's installed power capacity now comes from non-fossil sources</div>
+<p class="src">Sources: MNRE / PIB (2026); EI News (Nov 2026) citing MNRE.</p>
+</div>
+</div></section>
+
+<style>
+#heroes{background:var(--mintbg)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 20px}
+.tabs button{background:var(--card);border:2px solid var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.hcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border-radius:28px;padding:clamp(20px,3vw,36px);border:3px solid var(--ink)}
+.hcard .ic{width:clamp(90px,14vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(46px,7vw,80px)}
+.hcard ul{margin:10px 0 0;padding-left:1.2em}.hcard li{margin-bottom:6px}
+@media(max-width:560px){.hcard{grid-template-columns:1fr}}
+</style>
+<section class="band" id="heroes"><div class="wrap">
+<span class="kick">Point 2 · Meet the heroes</span>
+<h2>Solar harvests the sky. Biogas harvests the bin.</h2>
+<div class="tabs" role="tablist"><button role="tab" id="t-solar" aria-selected="true">☀ Solar, the Sun Catcher</button><button role="tab" id="t-bio" aria-selected="false">♻ Biogas, the Waste Wizard</button></div>
+<div class="hcard" id="hcard" role="tabpanel"></div>
+</div></section>
+
+<style>
+.stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:18px 0}
+.stepper button{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;font-weight:600;display:block}
+.stepper button b{display:block;font:600 18px Fredoka,sans-serif}
+.stepper button.on{background:var(--sun);border-color:#22201C;color:#22201C;transform:translateY(-4px)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.uses{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.uses span{background:var(--mintbg);border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.ex{border-radius:24px;padding:22px;transition:transform .2s}.ex:hover{transform:rotate(-1deg)}
+.ex .lesson{font-weight:800;margin:0}
+</style>
+<section class="band" id="how"><div class="wrap">
+<span class="kick">Point 3 · How it works</span>
+<h2>Watch the energy move, one step at a time</h2>
+<div class="tabs" role="tablist"><button role="tab" id="h-solar" aria-selected="true">☀ Solar</button><button role="tab" id="h-bio" aria-selected="false">♻ Biogas</button></div>
+<div class="stepper" id="steps"></div>
+<div class="ctrl"><button class="btn" id="next">Next step ▶</button><button class="ghost" id="auto">▶ Auto-play</button></div>
+<h3 style="margin-top:26px">Where it's used</h3>
+<div class="uses" id="uses"></div>
+<p id="howtip" style="margin-top:16px;font-weight:700"></p>
+
+<h3 style="margin-top:40px">Real places already doing it</h3>
+<div class="grid">
+<div class="ex" style="background:var(--mintbg)"><h3>♻ Indore, Madhya Pradesh</h3><p>Asia's largest municipal-waste Bio-CNG plant (2022). It treats 550 tonnes of wet waste a day and makes about 17,000 kg of Bio-CNG plus 100 tonnes of compost. PPP model, about ₹150 crore.</p><p class="lesson" style="color:var(--mint)">Lesson: city trash can be a bankable fuel.</p></div>
+<div class="ex" style="background:var(--sun2)"><h3>☀ Modhera, Gujarat</h3><p>Declared India's first 24x7 solar-powered village in 2022, pairing rooftop solar on homes with battery storage so the lights stay on after sunset.</p><p class="lesson">Lesson: solar + storage sells a lifestyle.</p></div>
+<div class="ex" style="background:var(--coralbg)"><h3>✈ Cochin Airport, Kerala</h3><p>The world's first fully solar-powered airport (2015), proof that big, always-on infrastructure can run on sunshine.</p><p class="lesson" style="color:var(--coral)">Lesson: one flagship client builds trust for years.</p></div>
+</div>
+<p class="src">Sources: PIB and Swachh Bharat Mission-Urban (Indore); Down To Earth (investment); public reports on Modhera and Cochin International Airport.</p>
+</div></section>
+
+<style>
+#market{background:var(--lilbg)}
+.hb{display:grid;gap:12px}
+.hb div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;font-weight:700;font-size:15px}
+.hb i{display:block;height:36px;border-radius:10px;font-style:normal;padding:7px 12px;white-space:nowrap;font-weight:800;color:#22201C}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+.figs div{background:var(--card);border-radius:20px;padding:18px}
+</style>
+<section class="band" id="market"><div class="wrap">
+<span class="kick">Point 4 · Market & trends</span>
+<h2>Solar got 90% cheaper. Biogas is just waking up.</h2>
+<div class="two" style="margin-top:20px">
+<div class="card">
+<h3>Cost of 1 unit of utility-scale solar (USD/kWh)</h3>
+<div class="hb">
+<div>2010, global<i style="width:100%;background:#b9b0d8">$0.417</i></div>
+<div>2024, global<i style="width:10.3%;min-width:70px;background:var(--sun)">$0.043</i></div>
+<div>2024, India<i style="width:9.1%;min-width:70px;background:#3CCFB4">$0.038</i></div>
+</div>
+<p class="src">Source: IRENA, Renewable Power Generation Costs in 2024.</p>
+</div>
+<div class="card">
+<h3>Biogas: India's 838 registered CBG plants (Nov 2026)</h3>
+<div class="hb">
+<div>Running<i style="width:56%;background:#3CCFB4">210</i></div>
+<div>Being built<i style="width:68%;background:var(--sun)">255</i></div>
+<div>Not started<i style="width:100%;background:#FF8a6e">373</i></div>
+</div>
+<p class="src">Source: CII-EY Parthenon report, via The Policy Edge (Nov 2026).</p>
+</div>
+</div>
+<div class="figs">
+<div><span class="big" style="color:var(--lilac)">4,600 GW</span>new renewable capacity expected worldwide in 2025-2030, about 80% of it solar (IEA)</div>
+<div><span class="big" style="color:var(--coral)">65 lakh+</span>homes got rooftop solar under PM Surya Ghar by Nov 2026, vs 7.94 lakh in the decade before</div>
+<div><span class="big" style="color:var(--mint)">+104%</span>rooftop solar installs in H1 2026 vs H1 2025 (about 6.4 GW added)</div>
+<div><span class="big">5% CBG</span>blending required in city gas from FY29 (3% FY27, 4% FY28), backed by the ₹23,731 crore GOBARdhan scheme</div>
+</div>
+<p class="src">Sources: IEA Renewables 2025; AIR / MNRE (Nov 2026); Down To Earth and JMK Research (H1 2026); PIB, MoPNG (2026).</p>
+</div></section>
+
+<style>
+#myths{background:#22201C;color:#FFF6E2}
+.mcard{background:#2e2a23;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.mcard q{font:600 22px/1.2 Fredoka,sans-serif}
+.mcard .row{display:flex;gap:10px}.mcard .row button{flex:1;color:#22201C}
+.mcard .ans{display:none;background:#FFF6E2;color:#22201C;border-radius:16px;padding:14px;font-size:16px}
+.mcard .ans.on{display:block}
+.score{font:600 20px Fredoka,sans-serif;margin-top:20px}
+</style>
+<section class="band" id="myths"><div class="wrap">
+<span class="kick" style="background:var(--sun);color:#22201C">Game · Myth or fact?</span>
+<h2>Three things people say. You decide.</h2>
+<div class="grid" id="mgrid" style="margin-top:22px"></div>
+<p class="score" id="mscore" aria-live="polite"></p>
+</div></section>
+
+<style>
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.pc ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pc li{border-radius:16px;padding:12px 16px}
+.pc li b{display:block}
+@media(max-width:700px){.pc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="pros"><div class="wrap">
+<span class="kick">Point 5 · The honest view</span>
+<h2>The good stuff and the hard stuff</h2>
+<div class="pc">
+<div><h3 style="color:var(--mint)">👍 The good stuff</h3><ul id="good"></ul></div>
+<div><h3 style="color:var(--coral)">⚠ The hard stuff</h3><ul id="hard"></ul></div>
+</div>
+<p class="src">Sources: CSE (gas imports, 2026); PIB (jobs estimate); IRENA (costs); Agrospectrum (CBG logistics); Sunday Guardian (cell manufacturing).</p>
+</div></section>
+
+<style>
+#money{background:var(--sun2)}
+.mm{background:var(--card);border-radius:22px;padding:20px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.calc{margin-top:30px;background:var(--card);border-radius:26px;padding:clamp(20px,3vw,32px);border:3px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.calc input{width:100%;accent-color:var(--coral);height:44px}
+.calc output{font:700 clamp(40px,6vw,64px)/1 Fredoka,sans-serif;color:var(--coral);display:block}
+@media(max-width:700px){.calc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="money"><div class="wrap">
+<span class="kick">Point 6 · The money</span>
+<h2>Six ways to earn from sun and soil</h2>
+<div class="grid" id="models"></div>
+<div class="calc">
+<div>
+<h3>Try it: PM Surya Ghar subsidy for a home</h3>
+<label for="kw" style="font-weight:800">Rooftop system size: <span id="kwl">3 kW</span></label>
+<input type="range" id="kw" min="1" max="10" step="1" value="3">
+<p style="font-size:15px;color:var(--mute);margin:8px 0 0">Central support is ₹30,000 per kW for the first 2 kW and ₹18,000 for the 3rd kW, capped at ₹78,000. This is a great sales hook for homes.</p>
+</div>
+<div><span style="font-weight:800">Central subsidy</span><output id="sub" for="kw">₹78,000</output><span id="subn" style="font-size:15px;color:var(--mute)"></span></div>
+</div>
+</div></section>
+
+<style>
+.pp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:20px;align-items:start}
+.who{border-radius:26px;padding:24px;color:#22201C}
+.who .ic{font-size:56px;line-height:1}
+.who blockquote{margin:14px 0;background:#fff;border-radius:18px;padding:14px;font:600 19px/1.2 Fredoka,sans-serif;position:relative}
+.who .line{background:#22201C;color:#FFF6E2;border-radius:18px;padding:14px;font:600 19px/1.2 Fredoka,sans-serif}
+.tacs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tacs div{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+@media(max-width:760px){.pp{grid-template-columns:1fr}}@media(max-width:520px){.tacs{grid-template-columns:1fr}}
+</style>
+<section class="band" id="customers"><div class="wrap">
+<span class="kick">Point 7 · Marketing & sales</span>
+<h2>One message won't fit all. Meet the customers.</h2>
+<div class="tabs" role="tablist" id="ptabs"></div>
+<div class="pp" id="pp" role="tabpanel"></div>
+<p class="src">Personas are illustrative, built to represent each customer segment.</p>
+</div></section>
+
+<style>
+#awi{background:var(--mintbg)}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px;margin:20px 0}
+.hub div{background:var(--card);border-radius:18px;padding:16px;font-weight:800;display:flex;gap:10px;align-items:center}
+.hub div span{font-size:26px}
+</style>
+<section class="band" id="awi"><div class="wrap">
+<span class="kick">Point 8 · ArkWelle Infra</span>
+<h2>AWI already has the building blocks</h2>
+<p>From its website, AWI offers turnkey execution across:</p>
+<div class="hub"><div><span>🏭</span>Industrial solar plants</div><div><span>🏢</span>Commercial solar</div><div><span>🏠</span>Residential solar</div><div><span>🔌</span>EV charging infrastructure</div><div><span>💡</span>Smart homes &amp; industries</div><div><span>🔲</span>Solar panels &amp; inverters</div></div>
+<div class="grid">
+<div class="card"><h3>Speed up rooftops</h3><p>Distributed solar for homes and businesses is the fastest-growing segment. AWI can ride it.</p></div>
+<div class="card"><h3>Sell one connected system</h3><p>Solar, storage, EV charging and smart controls packaged together, not sold as separate quotes.</p></div>
+<div class="card"><h3>Bring turnkey skills to biogas</h3><p>About three in four registered CBG plants aren't running yet. Execution partners are scarce.</p></div>
+</div>
+<p class="src">Capabilities as listed on arkawelle.com (December 2026).</p>
+</div></section>
+
+<style>
+.idea{background:var(--card);border-radius:22px;padding:20px;border:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.idea .n{font:700 34px Fredoka,sans-serif;color:var(--coral);line-height:1}
+.idea button{align-self:flex-start;background:var(--sun2);font-size:15px;min-height:40px;padding:8px 14px}
+.idea button[aria-pressed=true]{background:var(--coral);color:#fff}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.lv div{border-radius:22px;padding:20px;color:#22201C}
+.lv ul{padding-left:1.1em;margin:8px 0 0}
+</style>
+<section class="band" id="ideas"><div class="wrap">
+<span class="kick">Point 9 · My ideas</span>
+<h2>6 big ideas to grow AWI</h2>
+<p>Tap ❤ on the ideas you like best. Your picks are counted below.</p>
+<div class="grid" id="igrid"></div>
+<p class="score" id="iscore" aria-live="polite" style="margin-top:14px"></p>
+<h3 style="margin-top:40px">The 90-day game plan</h3>
+<div class="lv">
+<div style="background:#3CCFB4"><b>Level 1 · Days 1-30</b><h3 style="margin:4px 0">Build the engine</h3><ul><li>Launch the AWI Energy Score and WhatsApp assistant</li><li>Turn 3 past projects into case studies</li><li>Confirm vendor registration on the PM Surya Ghar portal</li></ul></div>
+<div style="background:var(--sun)"><b>Level 2 · Days 31-60</b><h3 style="margin:4px 0">Pilot the offers</h3><ul><li>Try Sun + Charge with 2 societies and 1 warehouse</li><li>Soft-launch AWI Care to existing customers</li><li>LinkedIn outreach to one industrial cluster</li></ul></div>
+<div style="background:#FF8a6e"><b>Level 3 · Days 61-90</b><h3 style="margin:4px 0">Unlock biogas</h3><ul><li>Sign one campus kitchen biogas pilot</li><li>Shortlist a CBG technology partner</li><li>Review results and scale what works</li></ul></div>
+</div>
+<p style="margin-top:18px"><b>Scoreboard:</b> leads per month, cost per lead, site visit to order %, kW installed, AMC renewals.</p>
+</div></section>
+
+<style>
+footer{background:var(--sun);color:#22201C}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+footer ol{padding-left:1.2em;font-size:14px;margin:0}
+footer a{color:#22201C}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band"><div class="wrap">
+<div>
+<h2>Thank you!</h2>
+<p style="font-size:19px">Let's power India's next chapter, one roof and one digester at a time.</p>
+<p><b>Sailakshmi Sri R.</b><br>MBA Marketing, Sri Sathya Sai Institute of Higher Learning<br>sailakshmisrii18@gmail.com · +91 8247016315<br><a href="https://linkedin.com/in/sai-lakshmi-sri">linkedin.com/in/sai-lakshmi-sri</a></p>
+<p style="font-size:14px">Prepared for ArkWelle Infra Pvt. Ltd. (AWI) · December 2026</p>
+</div>
+<div>
+<h3>Sources</h3>
+<ol>
+<li>MNRE via PIB: Renewable Energy Statistics 2026 and capacity updates</li>
+<li>EI News, Nov 2026: India's solar capacity reaches 175 GW</li>
+<li>JMK Research via PV Tech, TaiyangNews, Down To Earth: FY2026 and H1 2026 updates</li>
+<li>All India Radio / MNRE, Nov 2026; PIB, Aug 2026: PM Surya Ghar milestones</li>
+<li>IEA, Renewables 2025; IRENA, Renewable Power Generation Costs in 2024</li>
+<li>PIB, MoPNG: GOBARdhan CBG scheme; CBG Blending Obligation</li>
+<li>CII-EY Parthenon, India's Compressed Biogas Opportunity, via The Policy Edge</li>
+<li>Centre for Science and Environment, Compressed Biogas: A National Blueprint (2026)</li>
+<li>PIB and Swachh Bharat Mission-Urban: Indore GOBARdhan Bio-CNG plant</li>
+<li>arkawelle.com (accessed Dec 2026)</li>
+</ol>
+</div>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const S = Object.assign({ q: null, hero: "solar", how: "solar", step: 0, myth: {}, p: 0, kw: 3, likes: [] }, window.claude?.hot?.data || {});
+const save = () => window.claude?.hot?.snapshot?.(() => S);
+
+// quiz
+const opts = [["10x","#FFC93C"],["30x","#3CCFB4"],["62x","#FF8a6e"],["100x","#b9a8ff"]];
+const bars = [["Mar 2014",2.82],["Mar 2025",105.65],["Mar 2026",150.26],["Jun 2026",162.15],["Oct 2026",174.55]];
+$("sbars").innerHTML = bars.map(([l,v]) => `<div class="bar"><span>${l}</span><i data-w="${Math.max(v/174.55*100,4)}">${v} GW</i></div>`).join("");
+function quiz(){
+  $("opts").innerHTML = opts.map(([o,c]) => `<button style="background:${c}" aria-pressed="${S.q===o}" data-o="${o}">${o}</button>`).join("");
+  if (!S.q) return;
+  $("res").classList.add("on");
+  $("verdict").textContent = S.q === "62x" ? "🎉 Spot on! It's about 62x." : `Not quite! You said ${S.q}. It's about 62x.`;
+  requestAnimationFrame(() => document.querySelectorAll("#sbars i").forEach(i => i.style.width = i.dataset.w + "%"));
+}
+$("opts").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.q = b.dataset.o; quiz(); save(); } });
+$("go").onclick = () => $("quiz").scrollIntoView();
+$("go2").onclick = () => $("ideas").scrollIntoView();
+
+// heroes
+const H = {
+  solar: ["☀","var(--sun)","Solar energy","The Sun Catcher",["Turns sunlight into electricity (PV panels) or heat (solar thermal)","Works on a 1 kW home roof or a multi-GW solar park","No fuel, no moving parts, 25+ year panel life","India's single biggest renewable source today"]],
+  bio: ["♻","#3CCFB4","Biogas energy","The Waste Wizard",["Microbes digest organic waste without oxygen and release methane-rich gas","Cleaned and compressed, it becomes CBG, a swap for CNG","Leftover slurry becomes organic manure","Fixes two problems at once: waste and imported gas"]]
+};
+function hero(){
+  const [ic,c,t,a,l] = H[S.hero];
+  $("t-solar").setAttribute("aria-selected", S.hero==="solar"); $("t-bio").setAttribute("aria-selected", S.hero==="bio");
+  $("hcard").innerHTML = `<div class="ic" style="background:${c}">${ic}</div><div><h3 style="font-size:30px;margin:0">${t}</h3><b style="color:var(--coral)">a.k.a. ${a}</b><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+}
+$("t-solar").onclick = () => { S.hero="solar"; hero(); save(); };
+$("t-bio").onclick = () => { S.hero="bio"; hero(); save(); };
+
+// how it works
+const W = {
+  solar: { steps: [["Sunlight","Photons hit the silicon cells in the panels"],["DC power","Cells free electrons, creating direct current"],["Inverter","Converts DC into the AC that homes and machines use"],["Use, store, sell","Run loads, charge batteries or export surplus via a net meter"]],
+    uses: ["🏠 Homes (PM Surya Ghar)","🏭 Factories & warehouses","⚡ Solar parks","🚜 Farm pumps (PM-KUSUM)","🔌 EV charging"],
+    tip: "Fun fact for AWI: the inverter is the brain of every solar system, and inverter sourcing is already part of AWI's business." },
+  bio: { steps: [["Feedstock","Dung, crop residue, food and market waste, press mud"],["Digester","Microbes break waste down in a sealed, oxygen-free tank"],["Raw biogas","Roughly 50 to 70% methane, the rest mostly CO2"],["Upgrading","CO2, H2S and moisture scrubbed out, gas compressed"],["CBG + manure","90%+ methane fuel, plus organic fertiliser"]],
+    uses: ["⛽ Vehicle fuel at CNG pumps","🍳 Cooking gas blended into PNG","🏭 Industrial heat","⚡ Captive power","🌱 Organic manure"],
+    tip: "The magic trick: a waste disposal cost turns into a fuel and fertiliser revenue line." }
+};
+function how(){
+  const w = W[S.how];
+  $("h-solar").setAttribute("aria-selected", S.how==="solar"); $("h-bio").setAttribute("aria-selected", S.how==="bio");
+  $("steps").innerHTML = w.steps.map(([h,d],i) => `<button class="${i===S.step?"on":""}" data-i="${i}" aria-current="${i===S.step}"><b>${i+1}. ${h}</b>${d}</button>`).join("");
+  $("uses").innerHTML = w.uses.map(u => `<span>${u}</span>`).join("");
+  $("howtip").textContent = w.tip;
+}
+$("steps").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.step = +b.dataset.i; how(); save(); } });
+const nxt = () => { S.step = (S.step + 1) % W[S.how].steps.length; how(); save(); };
+$("next").onclick = nxt;
+let timer = null;
+$("auto").onclick = () => { if (timer) { clearInterval(timer); timer = null; $("auto").textContent = "▶ Auto-play"; } else { timer = setInterval(nxt, 1600); $("auto").textContent = "⏸ Pause"; } };
+$("h-solar").onclick = () => { S.how="solar"; S.step=0; how(); save(); };
+$("h-bio").onclick = () => { S.how="bio"; S.step=0; how(); save(); };
+
+// myths
+const M = [
+  ["Solar panels stop working on cloudy days.","Output drops, but panels still generate from diffuse daylight. Yearly output, not one grey day, decides the savings."],
+  ["Rooftop solar is too expensive for normal homes.","PM Surya Ghar gives a central subsidy of up to ₹78,000 per home, and concessional loans at 5.75% are available under the scheme."],
+  ["Biogas only works in villages.","Indore runs Asia's largest Bio-CNG plant on city waste, and city gas networks must now blend CBG into CNG and piped gas."]
+];
+function myths(){
+  $("mgrid").innerHTML = M.map(([q,a],i) => { const g = S.myth[i];
+    return `<div class="mcard"><q>${q}</q><div class="row"><button data-i="${i}" data-g="myth" style="background:#FFC93C">Myth</button><button data-i="${i}" data-g="fact" style="background:#3CCFB4">Fact</button></div>
+    <div class="ans ${g?"on":""}"><b>${g==="myth"?"✅ Right, it's a myth!":"❌ Busted, it's a myth!"}</b><br>${a}</div></div>`; }).join("");
+  const n = Object.keys(S.myth).length, r = Object.values(S.myth).filter(v=>v==="myth").length;
+  $("mscore").textContent = n ? `You got ${r} of ${n} right${n===3?(r===3?". Myth-buster level: expert ☀":". Every one of these is a sales objection AWI can answer."):"."}` : "";
+}
+$("mgrid").addEventListener("click", e => { const b = e.target.closest("button[data-g]"); if (b) { S.myth[b.dataset.i] = b.dataset.g; myths(); save(); } });
+
+// pros & cons
+const good = [["Cheaper power","Solar is among the cheapest new electricity"],["Energy security","About half of India's natural gas is imported; CBG replaces some of it"],["Waste to wealth","Dung and food waste become fuel and manure"],["Jobs","PM Surya Ghar is estimated to create around 17 lakh jobs"],["Cleaner air","Less coal and less stubble burning"]];
+const hard = [["Intermittency","The sun sets; storage adds cost"],["Upfront cost","Homes and MSMEs need financing to say yes"],["Feedstock","Biogas needs steady, segregated waste all year"],["Gas offtake","Many CBG plants lack pipeline links and rely on trucks"],["Import reliance","India makes plenty of modules, but cell capacity lags"]];
+$("good").innerHTML = good.map(([h,d]) => `<li style="background:var(--mintbg)"><b>${h}</b>${d}</li>`).join("");
+$("hard").innerHTML = hard.map(([h,d]) => `<li style="background:var(--coralbg)"><b>${h}</b>${d}</li>`).join("");
+
+// models
+const MD = [["🛠","EPC / turnkey","Design, supply and install. One-time project revenue."],["🤝","RESCO / PPA","Zero upfront cost for the client, who pays per unit for 15 to 25 years."],["🏠","Subsidy-led homes","Install as a registered vendor under PM Surya Ghar."],["🔧","O&M and AMC","Cleaning, monitoring and repairs. Small tickets, but recurring."],["♻","CBG plant projects","Earn from gas sales to oil and city gas firms, plus manure sales. Capital support up to ₹2 crore per TPD."],["🔋","Add-on stack","Batteries, EV chargers, smart monitoring and carbon credits."]];
+$("models").innerHTML = MD.map(([i,h,d]) => `<div class="mm"><div style="font-size:34px">${i}</div><h3>${h}</h3><p style="margin:0">${d}</p></div>`).join("");
+function calc(){
+  const k = S.kw, s = Math.min(k,2)*30000 + (k>=3?18000:0);
+  $("kw").value = k; $("kwl").textContent = k + " kW";
+  $("sub").textContent = "₹" + s.toLocaleString("en-IN");
+  $("subn").textContent = k > 3 ? "Capped: anything above 3 kW gets the same ₹78,000." : "";
+}
+$("kw").addEventListener("input", e => { S.kw = +e.target.value; calc(); save(); });
+
+// personas
+const P = [
+  ["🏠","The Sharmas","Homeowners in a housing society","#FFC93C","Will this actually cut my bill?","Your roof can pay your power bill",["Monthly bill savings","Trusting the installer","No paperwork headaches"],
+   [["Savings calculator ads","Meta and Google ads that open a 30-second bill-savings calculator, not a boring form"],["Society Solar Days","Fun camps in housing societies with live subsidy checks and group pricing"],["Refer-a-neighbour","Rewards for every neighbour who installs; rooftops are walking billboards"],["Zero-hassle promise","AWI handles the subsidy portal, DISCOM approval and the 5.75% scheme loan"]]],
+  ["🏭","Mr. Rao","Runs a warehouse and a showroom","#b9a8ff","Show me the cost per unit.","Cut your power cost without spending your capex",["Cost per unit of power","Uptime and reliability","ESG reporting"],
+   [["LinkedIn outreach","Target CFOs, plant heads and facility managers in chosen industrial clusters"],["Free energy audit","A rooftop and bill audit as the hook, ending in a clear savings proposal"],["Zero-capex option","Offer RESCO / PPA so the spend moves from capex to opex"],["Proof assets","One-page case studies with kW installed, units generated and rupees saved"]]],
+  ["🐄","Green Valley Dairy","A dairy cooperative with tonnes of dung","#3CCFB4","Can our waste make us money?","Turn your waste cost into a revenue line",["Waste disposal cost","Pollution compliance","A new income stream"],
+   [["Go through networks","Partner with dairy cooperatives, FPOs and sugar mill associations who control feedstock"],["Government-backed pitch","Show how GOBARdhan support of up to ₹2 crore per TPD improves returns"],["Feasibility first","Paid or co-funded feasibility studies that de-risk the decision"],["Lock in buyers","Tie up early with oil and city gas companies under the blending mandate"]]]
+];
+function persona(){
+  $("ptabs").innerHTML = P.map((p,i) => `<button role="tab" aria-selected="${i===S.p}" data-i="${i}">${p[0]} ${p[1]}</button>`).join("");
+  const [ic,n,who,c,q,line,cares,t] = P[S.p];
+  $("pp").innerHTML = `<div class="who" style="background:${c}"><div class="ic">${ic}</div><h3 style="font-size:28px;margin:8px 0 0">${n}</h3><div style="font-weight:700">${who}</div><blockquote>“${q}”</blockquote><b>What they care about</b><ul style="margin:6px 0 14px;padding-left:1.1em">${cares.map(x=>`<li>${x}</li>`).join("")}</ul><div class="line"><small style="font:800 13px Nunito;color:#FFC93C">Our line</small><br>“${line}”</div></div>
+  <div class="tacs">${t.map(([h,d])=>`<div><h3>${h}</h3><p style="margin:0">${d}</p></div>`).join("")}</div>`;
+}
+$("ptabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.p = +b.dataset.i; persona(); save(); } });
+
+// ideas
+const ID = [["Sun + Charge bundle","Rooftop solar and an EV charger in one quote. AWI does both; customers just never see them together."],["AWI Care plan","65 lakh+ new rooftops need cleaning and servicing. Annual O&M for any system, not only AWI's."],["Zero-capex for MSMEs","With a finance partner, offer warehouses and showrooms pay-per-unit solar with no upfront spend."],["Campus kitchen biogas","Compact food-waste digesters for hostels, PGs, hotels and tech parks to cut LPG use and waste fees."],["CBG build partner","Enter biogas as the EPC and O&M partner for GOBARdhan-backed plants, including women-led MSMEs."],["AWI Energy Score","A free online savings score plus a WhatsApp assistant that turns curiosity into qualified leads."]];
+function ideas(){
+  $("igrid").innerHTML = ID.map(([h,d],i) => { const on = S.likes.includes(i);
+    return `<div class="idea"><span class="n">${i+1}</span><h3 style="margin:0">${h}</h3><p style="margin:0">${d}</p><button data-i="${i}" aria-pressed="${on}">${on?"❤ Liked":"♡ Like"}</button></div>`; }).join("");
+  $("iscore").textContent = S.likes.length ? `You liked ${S.likes.length} of 6 ideas.` : "";
+}
+$("igrid").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.i;
+  S.likes = S.likes.includes(i) ? S.likes.filter(x => x !== i) : [...S.likes, i]; ideas(); save(); });
+
+quiz(); hero(); how(); myths(); calc(); persona(); ideas();
+
+// highlight the current section in the nav
+const bar = document.querySelector("nav .scroll");
+const links = [...bar.querySelectorAll("a")];
+const spy = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return;
+  links.forEach(a => { const on = a.getAttribute("href") === "#" + en.target.id; a.classList.toggle("on", on); if (on) bar.scrollTo({ left: a.offsetLeft - bar.offsetLeft - 40, behavior: "smooth" }); }); }), { rootMargin: "-45% 0px -50% 0px" });
+links.forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t) spy.observe(t); });
+}
+</script>
+</body>
+</html>
